@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Ma+Shan+Zheng&text=%E7%A6%8FBUONAFRTISCODELL0123456789%20&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:"Chinatown Champs";src:url(img/chinatown.otf) format("opentype");font-display:block}
+@font-face{font-family:"Chinatown Champs";src:url(chinatown.otf) format("opentype");font-display:block}
 /* VOICE: editoriale e asciutto come un catalogo di piccola casa editrice, con un oggetto tenero al centro.
    IDEA: la pagina di un archivio: una scheda al giorno, il biscotto è l'oggetto in catalogo.
    PICTURE: foto vera della bustina dorata e del biscotto, il numero del giorno stampato in rosso sulla stagnola.
@@ -60,21 +60,21 @@ a:focus-visible,.btn:focus-visible{outline:1px dashed #000;outline-offset:3px}
       <filter id="psoft" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="420"><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 .32  0 0 0 0 .06  0 0 0 0 .16  0 0 0 .5 0"/><feGaussianBlur stdDeviation="10"/><feOffset dx="8" dy="16"/></filter>
       <filter id="pcontact" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="420"><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 .25  0 0 0 0 .04  0 0 0 0 .12  0 0 0 .55 0"/><feGaussianBlur stdDeviation="3"/><feOffset dx="3" dy="5"/></filter>
       <g id="pk">
-        <image href="img/pack.webp" x="83" y="50" width="234" height="300"/>
+        <image href="pack.webp" x="83" y="50" width="234" height="300"/>
         <g class="print" fill="#c4161c" id="print"></g>
-        <image href="img/shine.webp" x="83" y="50" width="234" height="300" opacity=".55"/>
+        <image href="shine.webp" x="83" y="50" width="234" height="300" opacity=".55"/>
       </g>
     </defs>
     <g id="shadow">
-      <image href="img/pack.webp" x="83" y="50" width="234" height="300" filter="url(#psoft)"/>
-      <image href="img/pack.webp" x="83" y="50" width="234" height="300" filter="url(#pcontact)"/>
+      <image href="pack.webp" x="83" y="50" width="234" height="300" filter="url(#psoft)"/>
+      <image href="pack.webp" x="83" y="50" width="234" height="300" filter="url(#pcontact)"/>
     </g>
     <g id="cookie">
       <g transform="translate(110.5,110.5) scale(.42)" filter="url(#sh)">
         <clipPath id="cl"><polygon points="0,0 228,0 236,40 230,70 244,105 238,130 243,150 230,170 236,195 222,215 228,240 212,262 220,300 208,340 214,380 204,420 208,451 0,451"/></clipPath><clipPath id="cr"><polygon points="228,0 426,0 426,451 208,451 204,420 214,380 208,340 220,300 212,262 228,240 222,215 236,195 230,170 243,150 238,130 244,105 230,70 236,40"/></clipPath>
         <g id="slip"><rect x="150" y="215" width="150" height="34" fill="#fff"/><path d="M166 228h100M172 238h84" stroke="#555" stroke-width="3" opacity=".55"/></g>
-        <image id="hr" href="img/whole.webp" width="426" height="451" clip-path="url(#cr)"/>
-        <image id="hl" href="img/whole.webp" width="426" height="451" clip-path="url(#cl)"/>
+        <image id="hr" href="whole.webp" width="426" height="451" clip-path="url(#cr)"/>
+        <image id="hl" href="whole.webp" width="426" height="451" clip-path="url(#cl)"/>
       </g>
     </g>
     <g id="body"><use href="#pk" clip-path="url(#cb)"/></g>
