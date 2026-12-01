@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>biscotto dell&#39;avvento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Ma+Shan+Zheng&text=%E7%A6%8FBUONAFRTISCODELL0123456789%20&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Chinatown Champs";src:url(img/chinatown.otf) format("opentype");font-display:block}
+/* VOICE: editoriale e asciutto come un catalogo di piccola casa editrice, con un oggetto tenero al centro.
+   IDEA: la pagina di un archivio: una scheda al giorno, il biscotto è l'oggetto in catalogo.
+   PICTURE: foto vera della bustina dorata e del biscotto, il numero del giorno stampato in rosso sulla stagnola.
+   COLOUR and TYPE: fondo rosa pieno, nero puro, solo Times; il rosso esiste solo sulla stampa della bustina.
+   LAYOUT: logotipo a tutta larghezza, filetti neri da 1px, etichette tra parentesi, oggetto al centro, istruzioni in basso. */
+:root{color-scheme:light;--bg:#ffb7d0;--ink:#000}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.35 "Comic Relief","Comic Sans MS",cursive;display:grid;grid-template-rows:auto 1fr auto;min-height:100svh;overflow:hidden}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding:6px 8px;align-items:baseline}
+.row.end{border-bottom:0;border-top:1px solid var(--ink)}
+main{display:grid;place-items:center;position:relative}
+#stage{width:min(96vw,calc(66svh * .848),520px);aspect-ratio:280/330;overflow:visible;touch-action:none;outline:none}
+#stage:focus-visible{outline:1px dashed var(--ink);outline-offset:4px}
+#stage.cut{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.6'%3E%3Ccircle cx='8' cy='24' r='5'/%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3Cpath d='M11 20 22 3M21 20 10 3'/%3E%3C/g%3E%3C/svg%3E") 16 4,crosshair}
+#stage.grab{cursor:grab}#stage.grab:active{cursor:grabbing}
+#hint{min-height:1.3em}
+svg g,svg image{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s}
+#top{transform-origin:200px 70px}
+#cookie{transform-origin:200px 200px}
+#hl,#hr,#slip{transform-box:fill-box}
+#hl{transform-origin:55% 35%;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+#hr{transform-origin:55% 35%;transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+#slip{transform-origin:50% 50%;opacity:0}
+.wob{animation:wob .6s ease-in-out infinite alternate}
+@keyframes wob{from{transform:scale(1.45)}to{transform:translate(0,-6px) scale(1.45) rotate(1.5deg)}}
+.print{mix-blend-mode:multiply}
+#veil{position:fixed;inset:0;display:none;place-items:center;padding:16px;pointer-events:none}#veil .slip{pointer-events:auto}
+#veil.on{display:grid}
+.slip{background:#fff;padding:14px 22px;box-shadow:0 1px 0 #0001,0 14px 30px #6a1a3a30;animation:grow .8s cubic-bezier(.2,1.2,.4,1) both;max-width:calc(100vw - 32px)}
+@keyframes grow{from{transform:scale(.2) rotate(-4deg);opacity:0}to{transform:rotate(-1.5deg);opacity:1}}
+.link{font:400 15px/1.3 "Comic Relief","Comic Sans MS",cursive;color:#3a9ee0;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;display:inline-block;padding:6px 0}
+.link:hover{color:#1f82c4}
+.btn{font:inherit;color:#000;background:none;border:0;padding:0;cursor:pointer}
+.btn:hover{text-decoration:underline}
+a:focus-visible,.btn:focus-visible{outline:1px dashed #000;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){svg g,svg image,#hl,#hr{transition-duration:.01s}.wob{animation:none;transform:scale(1.45)}.slip{animation:none}}
+</style>
+</head>
+<body>
+<div class="row"><span id="d1">( 1 Dicembre 2026 )</span><span id="d2">( Biscotto della fortuna )</span><span id="d3">( 1 / 25 )</span></div>
+<main>
+  <svg id="stage" viewBox="60 40 280 330" tabindex="0" role="img" aria-label="Biscotto della fortuna nella sua bustina dorata">
+    <defs>
+      <clipPath id="ct"><rect x="0" y="0" width="400" height="92"/></clipPath>
+      <clipPath id="cb"><rect x="0" y="92" width="400" height="308"/></clipPath>
+      <filter id="sh" filterUnits="userSpaceOnUse" x="-2000" y="-2000" width="5000" height="5000"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#6a1a3a" flood-opacity=".28"/></filter>
+      <filter id="psoft" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="420"><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 .32  0 0 0 0 .06  0 0 0 0 .16  0 0 0 .5 0"/><feGaussianBlur stdDeviation="10"/><feOffset dx="8" dy="16"/></filter>
+      <filter id="pcontact" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="420"><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 .25  0 0 0 0 .04  0 0 0 0 .12  0 0 0 .55 0"/><feGaussianBlur stdDeviation="3"/><feOffset dx="3" dy="5"/></filter>
+      <g id="pk">
+        <image href="img/pack.webp" x="83" y="50" width="234" height="300"/>
+        <g class="print" fill="#c4161c" id="print"></g>
+        <image href="img/shine.webp" x="83" y="50" width="234" height="300" opacity=".55"/>
+      </g>
+    </defs>
+    <g id="shadow">
+      <image href="img/pack.webp" x="83" y="50" width="234" height="300" filter="url(#psoft)"/>
+      <image href="img/pack.webp" x="83" y="50" width="234" height="300" filter="url(#pcontact)"/>
+    </g>
+    <g id="cookie">
+      <g transform="translate(110.5,110.5) scale(.42)" filter="url(#sh)">
+        <clipPath id="cl"><polygon points="0,0 228,0 236,40 230,70 244,105 238,130 243,150 230,170 236,195 222,215 228,240 212,262 220,300 208,340 214,380 204,420 208,451 0,451"/></clipPath><clipPath id="cr"><polygon points="228,0 426,0 426,451 208,451 204,420 214,380 208,340 220,300 212,262 228,240 222,215 236,195 230,170 243,150 238,130 244,105 230,70 236,40"/></clipPath>
+        <g id="slip"><rect x="150" y="215" width="150" height="34" fill="#fff"/><path d="M166 228h100M172 238h84" stroke="#555" stroke-width="3" opacity=".55"/></g>
+        <image id="hr" href="img/whole.webp" width="426" height="451" clip-path="url(#cr)"/>
+        <image id="hl" href="img/whole.webp" width="426" height="451" clip-path="url(#cl)"/>
+      </g>
+    </g>
+    <g id="body"><use href="#pk" clip-path="url(#cb)"/></g>
+    <g id="top"><use href="#pk" clip-path="url(#ct)"/></g>
+    <g id="cutline"><line x1="88" y1="92" x2="312" y2="92" stroke="#000" stroke-width="1" stroke-dasharray="5 4"/><g id="cutdone"></g>
+      <g transform="translate(68,84)" fill="none" stroke="#000" stroke-width="1.2"><circle cx="4" cy="4" r="3.5"/><circle cx="4" cy="13" r="3.5"/><path d="M7 6l12 6M7 11l12-6"/></g>
+    </g>
+  </svg>
+</main>
+<div class="row end"><span id="hint" aria-live="polite"></span><span><span id="note"></span> <button class="btn" id="again" type="button" hidden>( Riapri il biscotto )</button></span></div>
+
+<div id="veil" role="dialog" aria-label="Bigliettino">
+  <div class="slip"><a class="link" id="link" href="#" target="_blank" rel="noopener"></a></div>
+</div>
+
+<script>
+{
+const D=[
+ ['it','Lago Hillier','Mondo','In Australia c\'è un lago rosa come un confetto: il colore viene da alghe e batteri che amano il sale.'],
+ ['it','Enhydra lutris','Animali','Le lontre marine dormono a pancia in su e a volte si tengono per mano per non allontanarsi.'],
+ ['it','Luigi Pirandello','Sicilia','Pirandello nacque vicino ad Agrigento, in una contrada che si chiama Caos. Lui ci giocava: si definiva figlio del Caos.'],
+ ['it','Kintsugi','Giappone','L\'arte di riparare le ceramiche rotte con l\'oro, così la crepa diventa la parte più bella.'],
+ ['it','Moka (caffettiera)','Design','Progettata negli anni Trenta, è rimasta quasi identica. E l\'omino coi baffi ha un volto vero.'],
+ ['it','Codice Konami','Cultura digitale','↑↑↓↓←→←→BA: il trucco nato perché il suo programmatore trovava il proprio gioco troppo difficile.'],
+ ['it','Vombatus ursinus','Animali','Il vombato è famoso per una stranezza: fa la cacca a forma di cubetto.'],
+ ['en','Tsundoku','Libri','In giapponese esiste una parola per i libri comprati e lasciati in pila senza leggerli. Ti riconosci?'],
+ ['it','Il Gattopardo','Sicilia','Rifiutato dagli editori, il romanzo di Tomasi di Lampedusa uscì solo dopo la morte dell\'autore. Poi vinse lo Strega.'],
+ ['it','Hachikō','Giappone','Il cane che ha aspettato il suo padrone alla stazione di Shibuya per quasi dieci anni.'],
+ ['it','Emoji','Cultura digitale','Le prime emoji erano 176 piccoli disegni giapponesi del 1999. Oggi sono nella collezione del MoMA.'],
+ ['it','Pizza Margherita','Cibo','Secondo la tradizione fu dedicata alla regina Margherita, con i colori della bandiera.'],
+ ['it','Guerra degli emù','Animali','Nel 1932 l\'Australia mandò l\'esercito contro gli emù. Indovina chi ha vinto.'],
+ ['it','Salvo Montalbano','Sicilia','Il commissario di Camilleri porta il nome di uno scrittore spagnolo, Manuel Vázquez Montalbán: un omaggio tra giallisti.'],
+ ['it','Panettone','Cibo','Tra le leggende sul suo nome c\'è quella di un garzone di nome Toni e del suo «pan del Toni».'],
+ ['en','Tama (cat)','Giappone','Una gatta nominata capostazione che ha aiutato a salvare una piccola ferrovia giapponese.'],
+ ['en','Juicy Salif','Design','Lo spremiagrumi-ragno di Philippe Starck: celebre più per la sua forma che per la sua praticità.'],
+ ['it','Salvatore Quasimodo','Sicilia','Prima del Nobel per la letteratura, il poeta di Modica lavorò per anni come geometra al Genio civile.'],
+ ['it','Rickrolling','Cultura digitale','Clicchi un link e parte una certa canzone del 1987. Uno scherzo che va avanti da quasi vent\'anni.'],
+ ['it','Leonardo Sciascia','Sicilia','Prima di diventare uno dei grandi scrittori del Novecento, Sciascia fece il maestro elementare nel suo paese, Racalmuto.'],
+ ['it','Il Piccolo Principe','Libri','È uno dei libri più tradotti al mondo. L\'essenziale, come sai, è invisibile agli occhi.'],
+ ['it','Vucciria (dipinto)','Sicilia','Renato Guttuso dipinse il mercato palermitano della Vucciria come un\'enorme natura morta, piena di vita.'],
+ ['en','Nils Olav','Animali','Un pinguino reale dello zoo di Edimburgo con tanto di titolo di cavaliere e grado nella Guardia reale norvegese.'],
+ ['it','Tregua di Natale','Storia','Nel Natale del 1914 soldati nemici uscirono dalle trincee per scambiarsi auguri e piccoli regali.'],
+ ['en','NORAD Tracks Santa','Natale','Tutto nacque da un numero sbagliato su una pubblicità: i bambini chiamavano la difesa aerea per parlare con Babbo Natale.']
+];
+const $=id=>document.getElementById(id);
+const svg=$('stage');const touch=matchMedia('(pointer:coarse)').matches;
+const url=([l,t])=>l==='it'?'https://it.wikipedia.org/w/index.php?title=Speciale:Ricerca&go=Vai&search='+encodeURIComponent(t):'https://en.wikipedia.org/wiki/'+encodeURIComponent(t.replace(/ /g,'_'));
+const shown=([l,t])=>l+'.wikipedia.org/wiki/'+t.replace(/ /g,'_');
+
+/* giorno corrente, ora di Roma; #giorno-N per l'anteprima */
+const parts=new Intl.DateTimeFormat('en',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
+const P=k=>+parts.find(p=>p.type===k).value;
+const mo=P('month'),dd=P('day'),yr=P('year');
+let day=1,note='';
+const h=location.hash.match(/^#giorno-(\d{1,2})$/);
+if(h&&+h[1]>=1&&+h[1]<=25){day=+h[1];note='( Anteprima )'}
+else if(mo===12&&dd<=25){day=dd}
+else if(mo===12||mo===1){day=25;note='( Il calendario è finito: ecco l\'ultimo )'}
+else{day=1;note='( Apre il 1 dicembre: intanto, un assaggio )'}
+const yy=mo===1?yr-1:yr;
+$('d1').textContent=`( ${day} Dicembre ${yy} )`;$('d3').textContent=`( ${day} / 25 )`;$('note').textContent=note;
+
+/* stampa rossa sulla stagnola */
+$('print').innerHTML=
+ `<path id="arcT" d="M110 122Q200 104 290 122" fill="none"/><path id="arcT2" d="M110 147Q200 129 290 147" fill="none"/><path id="arcB" d="M120 284Q200 302 280 284" fill="none"/>`+
+ `<text font-family="'Chinatown Champs',serif" font-size="22" letter-spacing="1.5"><textPath href="#arcT" startOffset="50%" text-anchor="middle">BUONA</textPath></text>`+
+ `<text font-family="'Chinatown Champs',serif" font-size="22" letter-spacing="1.5"><textPath href="#arcT2" startOffset="50%" text-anchor="middle">FORTUNA</textPath></text>`+
+ `<text font-family="'Chinatown Champs',serif" font-size="22" letter-spacing="2"><textPath href="#arcB" startOffset="50%" text-anchor="middle">DICEMBRE</textPath></text>`+
+ `<text x="122" y="268" text-anchor="middle" font-family="'Ma Shan Zheng',serif" font-size="30">福</text>`+
+ `<text id="num" x="200" y="250" text-anchor="middle" font-family="'Chinatown Champs',serif" font-size="96">${String(day).padStart(2,'0')}</text>`;
+/* centra il numero esattamente tra "FORTUNA" e "DICEMBRE" a carattere caricato */
+const centerNum=()=>{const t=document.getElementById('num');t.removeAttribute('transform');const b=t.getBBox();if(!b.width)return;t.setAttribute('transform',`translate(${(200-(b.x+b.width/2)).toFixed(2)},${(214-(b.y+b.height/2)).toFixed(2)})`)};
+centerNum();(document.fonts?document.fonts.ready:Promise.resolve()).then(centerNum);
+
+let stage='cut',cuts=new Set(),N=24,drag=null;
+const say=t=>{$('hint').textContent='( '+t+' )'};
+const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+const tx=(id,v,o)=>{const g=$(id);g.style.transform=v;if(o!=null)g.style.opacity=o};
+
+function start(){
+  stage='cut';cuts.clear();$('cutdone').innerHTML='';svg.className.baseVal='cut';
+  ['top','body','shadow','cutline','cookie','hl','hr','slip'].forEach(i=>tx(i,'',i==='slip'||i==='cookie'?0:1));
+  $('cookie').classList.remove('wob');$('veil').classList.remove('on');$('again').hidden=true;
+  say(touch?'Passa il dito sulla linea tratteggiata per tagliare la bustina':'Passa il mouse lungo la linea tratteggiata per tagliare la bustina');
+}
+function cutAt(x,y){
+  if(Math.abs(y-92)>18||x<88||x>312)return;
+  const w=224/N,i=Math.min(N-1,Math.floor((x-88)/w));if(cuts.has(i))return;cuts.add(i);
+  $('cutdone').insertAdjacentHTML('beforeend',`<line x1="${88+i*w}" y1="92" x2="${88+(i+1)*w}" y2="92" stroke="#ffb7d0" stroke-width="3"/>`);
+  if(cuts.size>=N-3)open();
+}
+function open(){
+  stage='busy';svg.className.baseVal='';say('Ecco il biscotto');
+  tx('cutline','',0);tx('top','translate(-50px,-120px) rotate(-22deg)',0);
+  $('cookie').style.opacity=1;setTimeout(()=>tx('cookie','translate(0,-150px)'),350);
+  setTimeout(()=>{tx('body','translate(0,320px) rotate(5deg)',0);tx('shadow','',0)},750);
+  setTimeout(()=>tx('cookie','scale(1.45)'),1300);
+  setTimeout(()=>{$('cookie').classList.add('wob');stage='cookie';svg.className.baseVal='grab';say(touch?'Ora spezzalo a metà: trascina il dito di lato':'Ora spezzalo a metà: trascinalo di lato')},2200);
+}
+function strain(d){const k=Math.min(d/90,1);tx('hl',`rotate(${-5*k}deg) translate(${-10*k}px,0)`);tx('hr',`rotate(${5*k}deg) translate(${10*k}px,0)`)}
+function snap(){
+  stage='busy';svg.className.baseVal='';$('cookie').classList.remove('wob');tx('cookie','scale(1.1)');
+  tx('hl','translate(-85px,30px) rotate(-16deg)');tx('hr','translate(85px,40px) rotate(12deg)');
+  setTimeout(()=>tx('slip','translate(0,-190px) rotate(-4deg)',1),250);say('C\'è un bigliettino');
+  setTimeout(()=>{fill();$('veil').classList.add('on');stage='done';say('Torna domani per il prossimo biscotto');$('link').focus()},1400);
+}
+function fill(){
+  tx('slip','translate(0,-130px) rotate(-4deg) scale(.3)',0);const r=D[day-1];$('link').textContent=shown(r);$('link').href=url(r);$('again').hidden=false;
+}
+svg.addEventListener('pointermove',e=>{const p=pt(e);
+  if(stage==='cut')cutAt(p.x,p.y);
+  else if(stage==='cookie'&&drag!==null){const d=Math.abs(p.x-drag);strain(d);if(d>90){drag=null;snap()}}
+});
+svg.addEventListener('pointerdown',e=>{if(stage==='cookie'){drag=pt(e).x;$('cookie').classList.remove('wob');tx('cookie','scale(1.45)');try{svg.setPointerCapture(e.pointerId)}catch(_){}}});
+const rel=()=>{if(stage==='cookie'&&drag!==null){drag=null;strain(0);$('cookie').classList.add('wob')}};
+svg.addEventListener('pointerup',rel);svg.addEventListener('pointercancel',rel);
+svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(stage==='cut')open();else if(stage==='cookie')snap()});
+$('again').addEventListener('click',start);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage==='done')$('veil').classList.remove('on')});
+start();
+}
+</script>
+</body>
+</html>
